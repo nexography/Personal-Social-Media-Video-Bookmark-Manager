@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description"
+    content="reely — Your personal, mobile-first social media video bookmark manager. Save, organize, and search videos from YouTube, TikTok, Instagram, and Facebook." />
+  <meta name="theme-color" content="#000000" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="reely" />
+  <title>reely — Social Media Video Bookmark Manager</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" id="app-favicon" href="./assets/icons/White.png?v=18" />
+  <link rel="apple-touch-icon" id="app-apple-icon" href="./assets/icons/White.png?v=18" />
+
+  <!-- Optional webfont with crisp system fallback for offline use -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css?v=30" />
+</head>
+
+<body>
+  <!-- Full-bleed moody glass backdrop + optional wallpaper image -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="app-bg-photo" id="app-bg-photo"></div>
+    <div class="app-bg-scrim"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Desktop Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <button class="brand" type="button" data-nav="home" aria-label="Go to Home Dashboard">
+          <span class="brand-logo" aria-hidden="true">
+            <img class="theme-logo" src="./assets/icons/White.png" alt="reely logo" width="34" height="34" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name brand-wordmark" aria-label="reely">
+              <svg class="reely-wordmark" viewBox="0 0 390 188" fill="currentColor" aria-hidden="true">
+                <path d="M10 58 H32 V72 C36 60 47 55 60 55 H68 V78 H60 C43 78 33 88 33 105 V144 H10 Z" />
+                <path fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+                <path transform="translate(96,0)" fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+                <rect x="267" y="25" width="23" height="119" />
+                <path d="M298 58 H323 L340 118 L357 58 H381 L350 156 C345 171 335 178 319 178 H310 V158 H317 C325 158 329 154 332 145 L298 58 Z" />
+              </svg>
+            </span>
+            <span class="brand-tag">Personal Library</span>
+          </span>
+        </button>
+        <button class="icon-btn sidebar-collapse-btn" id="btn-sidebar-collapse" type="button"
+          aria-label="Collapse sidebar" title="Collapse sidebar">
+          <span data-icon="panel-left-close"></span>
+        </button>
+      </div>
+
+      <button class="btn btn-primary sidebar-cta" type="button" data-nav="add" title="Add New Video">
+        <span data-icon="plus"></span>
+        <span class="nav-label">Add Video</span>
+      </button>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" type="button" data-nav="home" title="Home">
+          <span class="nav-icon" data-icon="home"></span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="library" title="My Library">
+          <span class="nav-icon" data-icon="layout-grid"></span>
+          <span class="nav-label">My Library</span>
+          <span class="nav-badge" id="sidebar-count-total">0</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="search" title="Search &amp; Discover">
+          <span class="nav-icon" data-icon="search"></span>
+          <span class="nav-label">Search &amp; Discover</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="favorites" title="Favorites">
+          <span class="nav-icon" data-icon="heart"></span>
+          <span class="nav-label">Favorites</span>
+          <span class="nav-badge nav-badge-accent" id="sidebar-count-favs">0</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" type="button" data-nav="settings" title="Settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-storage-mini" id="sidebar-storage-mini">
+          <div class="storage-mini-row">
+            <span class="storage-mini-label">Local Vault</span>
+            <span class="storage-mini-value" id="sidebar-storage-text">0 KB</span>
+          </div>
+          <div class="storage-bar">
+            <div class="storage-bar-fill" id="sidebar-storage-fill" style="width: 4%"></div>
+          </div>
+        </div>
+        <button class="nav-item sidebar-theme-btn" id="btn-sidebar-theme" type="button" aria-label="Toggle theme"
+          title="Toggle Dark / Light theme">
+          <span class="nav-icon" data-icon="sun" id="sidebar-theme-icon"></span>
+          <span class="nav-label" id="sidebar-theme-label">Light Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Mobile Sticky Top Bar -->
+      <header class="mobile-topbar" id="mobile-topbar">
+        <button class="brand" type="button" data-nav="home" aria-label="Go to Home Dashboard">
+          <span class="brand-logo" aria-hidden="true">
+            <img class="theme-logo" src="./assets/icons/White.png" alt="reely logo" width="30" height="30" />
+          </span>
+          <span class="brand-name brand-wordmark" aria-label="reely">
+            <svg class="reely-wordmark reely-wordmark-sm" viewBox="0 0 390 188" fill="currentColor" aria-hidden="true">
+              <path d="M10 58 H32 V72 C36 60 47 55 60 55 H68 V78 H60 C43 78 33 88 33 105 V144 H10 Z" />
+              <path fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+              <path transform="translate(96,0)" fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+              <rect x="267" y="25" width="23" height="119" />
+              <path d="M298 58 H323 L340 118 L357 58 H381 L350 156 C345 171 335 178 319 178 H310 V158 H317 C325 158 329 154 332 145 L298 58 Z" />
+            </svg>
+          </span>
+        </button>
+        <div class="mobile-topbar-actions">
+          <button class="icon-btn" type="button" data-nav="search" aria-label="Search videos" title="Search">
+            <span data-icon="search"></span>
+          </button>
+          <button class="icon-btn" id="btn-mobile-theme" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span data-icon="sun" id="mobile-theme-icon"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content">
+        <!-- ================================================
+             SCREEN A: HOME DASHBOARD
+             ================================================ -->
+        <section class="screen active" id="screen-home" data-screen="home" aria-label="Home Dashboard">
+          <!-- Reference-Inspired Glass Showcase + Overlapping Sheet -->
+          <div class="home-showcase">
+            <!-- Upper Open Scene (reveals background wallpaper cleanly) -->
+            <div class="home-stage">
+              <div class="home-stage-pills" id="home-filter-pills" role="tablist" aria-label="Filter recent videos by platform">
+                <button type="button" class="stage-pill active" data-home-plat="All" role="tab" aria-selected="true">All</button>
+                <button type="button" class="stage-pill" data-home-plat="YouTube" role="tab" aria-selected="false">YouTube</button>
+                <button type="button" class="stage-pill" data-home-plat="TikTok" role="tab" aria-selected="false">TikTok</button>
+                <button type="button" class="stage-pill" data-home-plat="Instagram" role="tab" aria-selected="false">Instagram</button>
+                <button type="button" class="stage-pill" data-home-plat="Facebook" role="tab" aria-selected="false">Facebook</button>
+              </div>
+
+              <!-- Floating Image Vault Action Button -->
+              <div class="stage-bg-controls">
+                <button class="stage-bg-btn" type="button" data-nav="images" id="btn-home-open-images" aria-label="Open Images Vault">
+                  <span data-icon="image"></span>
+                  <span>Add Images</span>
+                  <span class="stage-bg-count" id="home-images-count">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Overlapping Frosted Glass Control Sheet -->
+            <div class="home-glass-sheet">
+              <div class="sheet-header">
+                <div class="sheet-brand">
+                  <span class="sheet-emblem" data-icon="play-circle"></span>
+                  <div class="sheet-brand-text">
+                    <h1 class="sheet-title">Your Personal reely</h1>
+                    <p class="sheet-subtitle">Save links from social media in one sleek vault</p>
+                  </div>
+                </div>
+                <button class="sheet-header-btn" type="button" data-nav="library" aria-label="Open Library" title="Open Library">
+                  <span data-icon="layout-grid"></span>
+                </button>
+              </div>
+
+              <!-- Hero Live Clock Row + Circular Glass Actions (matching 60% | - | +) -->
+              <div class="sheet-metric-row">
+                <div class="hero-clock-block" id="home-datetime" aria-live="off">
+                  <div class="hero-clock-row">
+                    <span class="hero-clock-digits" id="home-live-time">00:00:00</span>
+                    <span class="hero-clock-period" id="home-live-period">AM</span>
+                  </div>
+                  <div class="hero-clock-date" id="home-live-date">---, --- --, ----</div>
+                </div>
+
+                <div class="sheet-round-actions">
+                  <button type="button" class="round-action-btn" data-nav="search" aria-label="Search videos" title="Search">
+                    <span data-icon="search"></span>
+                  </button>
+                  <button type="button" class="round-action-btn round-action-primary" data-nav="add" aria-label="Add new video" title="Add Video">
+                    <span data-icon="plus"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Monochrome Vertical Capsule Meter Bars -->
+              <div class="sheet-meter-wrap" aria-hidden="true">
+                <div class="sheet-meter-bars" id="home-meter-bars"></div>
+                <div class="sheet-meter-meta">
+                  <span id="home-meter-label">Vault Capacity</span>
+                  <span id="home-meter-value">0 saved</span>
+                </div>
+              </div>
+
+              <!-- Bottom Platform Tiles inside Sheet (matching Normal / Color / Reading row) -->
+              <div class="sheet-platform-row" id="home-platforms"></div>
+            </div>
+          </div>
+
+          <!-- Recently Added Videos -->
+          <section class="content-section" aria-labelledby="heading-recent">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" id="heading-recent">Recently Added</h2>
+                <p class="section-subtitle" id="home-recent-subtitle">Your latest saved clips &amp; bookmarks</p>
+              </div>
+              <button class="link-btn" type="button" data-nav="library">
+                <span>See All</span>
+                <span data-icon="chevron-right"></span>
+              </button>
+            </div>
+            <div class="video-grid" id="home-recent"></div>
+          </section>
+        </section>
+
+        <!-- ================================================
+             SCREEN B: ADD / EDIT VIDEO
+             ================================================ -->
+        <section class="screen" id="screen-add" data-screen="add" aria-label="Add New Video">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="add-screen-title">Add New Video</h1>
+              <p class="page-subtitle" id="add-screen-subtitle">Bookmark any social media video URL with rich metadata
+              </p>
+            </div>
+            <button class="btn btn-ghost hidden" id="btn-cancel-edit" type="button">
+              <span data-icon="x"></span>
+              <span>Cancel Edit</span>
+            </button>
+          </div>
+
+          <div class="add-layout">
+            <form class="vault-form card" id="video-form" novalidate>
+              <input type="hidden" id="form-video-id" value="" />
+
+              <!-- Video URL -->
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="form-url" class="form-label">Social Media Video URL <span class="req">*</span></label>
+                  <span class="detected-platform-pill" id="detected-platform-badge">
+                    <span class="platform-dot"></span>
+                    <span id="detected-platform-text">Paste a URL to detect</span>
+                  </span>
+                </div>
+                <div class="input-with-action">
+                  <span class="input-lead-icon" data-icon="link"></span>
+                  <input type="url" id="form-url" class="form-input has-lead-icon has-trail-btn"
+                    placeholder="https://youtube.com/watch?v=... or tiktok / instagram / facebook" required
+                    autocomplete="off" />
+                  <button type="button" class="input-trail-btn" id="btn-paste-url" title="Paste from clipboard"
+                    aria-label="Paste URL from clipboard">
+                    <span data-icon="clipboard"></span>
+                  </button>
+                </div>
+                <p class="form-error" id="error-url" role="alert"></p>
+                <div class="helper-row hidden" id="link-preview-helper">
+                  <span class="helper-text" id="link-preview-status">Preview available for this link</span>
+                  <button type="button" class="chip-action-btn" id="btn-fetch-link-preview">
+                    <span data-icon="sparkles"></span>
+                    <span id="btn-fetch-link-preview-label">Fetch preview</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Title -->
+              <div class="form-group">
+                <label for="form-title" class="form-label">Video Title <span class="req">*</span></label>
+                <input type="text" id="form-title" class="form-input" placeholder="Give this video a memorable title..."
+                  maxlength="140" required />
+                <div class="field-meta">
+                  <p class="form-error" id="error-title" role="alert"></p>
+                  <span class="char-count" id="title-char-count">0 / 140</span>
+                </div>
+              </div>
+
+              <!-- Category & Favorite Row -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <div class="label-row">
+                    <label for="form-category" class="form-label">Category <span class="optional-label">(optional)</span></label>
+                    <button type="button" class="inline-text-btn" id="btn-quick-new-cat">+ New</button>
+                  </div>
+                  <div class="select-wrapper">
+                    <select id="form-category" class="form-select"></select>
+                    <span class="select-chevron" data-icon="chevron-down"></span>
+                  </div>
+                  <div class="quick-cat-inline hidden" id="quick-cat-inline">
+                    <input type="text" id="quick-cat-input" class="form-input" placeholder="New category name"
+                      maxlength="32" />
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-save-quick-cat">Add</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-quick-cat">Cancel</button>
+                  </div>
+                  <p class="form-error" id="error-category" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <span class="form-label">Bookmark Options</span>
+                  <label class="toggle-card" for="form-favorite">
+                    <span class="toggle-card-info">
+                      <span class="toggle-card-title">
+                        <span data-icon="heart"></span>
+                        <span>Add to Favorites</span>
+                      </span>
+                      <span class="toggle-card-desc">Pin to your favorites collection</span>
+                    </span>
+                    <span class="switch">
+                      <input type="checkbox" id="form-favorite" />
+                      <span class="switch-slider"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div class="form-group">
+                <label for="form-tag-input" class="form-label">Tags <span class="optional-label">(optional, max
+                    10)</span></label>
+                <div class="tag-input-box" id="tag-input-box">
+                  <div class="tag-chips" id="form-tag-chips"></div>
+                  <input type="text" id="form-tag-input" class="tag-raw-input"
+                    placeholder="Type tag and press Enter or comma..." maxlength="28" />
+                </div>
+                <div class="suggested-tags" id="suggested-tags"></div>
+              </div>
+
+              <!-- Thumbnail (Custom Upload OR Image URL OR Auto from Link) -->
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="form-thumbnail" class="form-label">Thumbnail <span class="optional-label">(optional — custom or auto from link)</span></label>
+                  <button type="button" class="inline-text-btn hidden" id="btn-clear-custom-thumb">Use link default</button>
+                </div>
+
+                <div class="thumb-upload-row">
+                  <button type="button" class="btn btn-ghost btn-sm thumb-file-btn" id="btn-upload-thumb">
+                    <span data-icon="upload"></span>
+                    <span id="btn-upload-thumb-label">Upload Image</span>
+                  </button>
+                  <input type="file" id="form-thumbnail-file" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+                  <span class="custom-thumb-status hidden" id="custom-thumb-status">
+                    <span data-icon="check"></span>
+                    <span id="custom-thumb-status-text">Custom image attached</span>
+                  </span>
+                </div>
+
+                <div class="input-with-action">
+                  <span class="input-lead-icon" data-icon="image"></span>
+                  <input type="url" id="form-thumbnail" class="form-input has-lead-icon"
+                    placeholder="Or paste image URL (leave blank to keep link's default thumbnail)" autocomplete="off" />
+                </div>
+                <p class="form-error" id="error-thumbnail" role="alert"></p>
+                <p class="form-hint">Upload your own image or paste a URL to override. Leave both empty to automatically keep the default thumbnail from the video link (when available).</p>
+              </div>
+
+              <!-- Description / Notes -->
+              <div class="form-group">
+                <label for="form-description" class="form-label">Description / Notes <span
+                    class="optional-label">(optional)</span></label>
+                <textarea id="form-description" class="form-textarea" rows="4" maxlength="1000"
+                  placeholder="Why did you save this video? Key timestamps, takeaways, recipes, workout steps..."></textarea>
+                <div class="field-meta">
+                  <span></span>
+                  <span class="char-count" id="desc-char-count">0 / 1000</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost" id="btn-reset-form">
+                  <span data-icon="rotate-ccw"></span>
+                  <span>Reset</span>
+                </button>
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-save-video">
+                  <span data-icon="bookmark"></span>
+                  <span id="save-btn-text">Save Video</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Live Preview Column -->
+            <aside class="preview-column" aria-label="Live card preview">
+              <div class="preview-sticky">
+                <div class="preview-label">
+                  <span data-icon="eye"></span>
+                  <span>Live Preview</span>
+                </div>
+                <div id="live-card-preview"></div>
+                <div class="preview-note">
+                  <span data-icon="shield"></span>
+                  <p><strong>reely</strong> only stores your original link and notes locally on this device. No videos are
+                    downloaded or rehosted.</p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SCREEN C: MY VIDEO LIBRARY
+             ================================================ -->
+        <section class="screen" id="screen-library" data-screen="library" aria-label="My Video Library">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">My Video Library <span class="count-pill" id="library-count-pill">0</span></h1>
+              <p class="page-subtitle">All your saved social media video bookmarks</p>
+            </div>
+            <div class="header-controls">
+              <div class="view-toggle" role="group" aria-label="Toggle view layout">
+                <button type="button" class="view-btn active" id="lib-view-grid" data-view="grid" aria-label="Grid view"
+                  title="Grid View">
+                  <span data-icon="layout-grid"></span>
+                </button>
+                <button type="button" class="view-btn" id="lib-view-list" data-view="list" aria-label="List view"
+                  title="List View">
+                  <span data-icon="list"></span>
+                </button>
+              </div>
+              <button class="btn btn-primary btn-sm hide-mobile" type="button" data-nav="add">
+                <span data-icon="plus"></span>
+                <span>Add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="chip-strip" id="library-category-chips" role="tablist" aria-label="Filter by category"></div>
+            <div class="sort-control">
+              <span class="sort-icon" data-icon="arrow-up-down"></span>
+              <select id="library-sort" class="sort-select" aria-label="Sort videos">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="title">Title (A–Z)</option>
+                <option value="favorites">Favorites First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="video-grid" id="library-container"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN D: SEARCH & DISCOVER
+             ================================================ -->
+        <section class="screen" id="screen-search" data-screen="search" aria-label="Search and Discover">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Search &amp; Discover</h1>
+              <p class="page-subtitle">Instantly locate videos by title, category, tags, or platform</p>
+            </div>
+          </div>
+
+          <div class="search-hero-box">
+            <div class="big-search-wrap">
+              <span class="big-search-icon" data-icon="search"></span>
+              <input type="search" id="search-input" class="big-search-input"
+                placeholder="Search title, category, tag, notes, or URL..." autocomplete="off"
+                aria-label="Search videos" />
+              <button type="button" class="big-search-clear hidden" id="btn-search-clear" aria-label="Clear search">
+                <span data-icon="x"></span>
+              </button>
+            </div>
+
+            <!-- Recent Searches -->
+            <div class="recent-searches hidden" id="recent-searches"></div>
+
+            <!-- Platform Filters -->
+            <div class="filter-group">
+              <span class="filter-group-label">Platform</span>
+              <div class="chip-strip" id="search-platform-chips"></div>
+            </div>
+
+            <!-- Category + Sort Row -->
+            <div class="search-subfilters">
+              <div class="filter-group flex-1">
+                <span class="filter-group-label">Category</span>
+                <div class="chip-strip" id="search-category-chips"></div>
+              </div>
+              <div class="search-sort-wrap">
+                <span class="filter-group-label">Sort</span>
+                <div class="sort-control">
+                  <span class="sort-icon" data-icon="arrow-up-down"></span>
+                  <select id="search-sort" class="sort-select" aria-label="Sort search results">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="title">Title (A–Z)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta-bar">
+            <p class="results-count" id="search-results-count">Showing 0 videos</p>
+            <div class="results-meta-actions">
+              <button type="button" class="link-btn hidden" id="btn-reset-search-filters">
+                <span data-icon="rotate-ccw"></span>
+                <span>Reset Filters</span>
+              </button>
+              <div class="view-toggle" role="group" aria-label="Toggle search results view">
+                <button type="button" class="view-btn active" id="search-view-grid" data-view="grid"
+                  aria-label="Grid view">
+                  <span data-icon="layout-grid"></span>
+                </button>
+                <button type="button" class="view-btn" id="search-view-list" data-view="list" aria-label="List view">
+                  <span data-icon="list"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-grid" id="search-results-container"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN E: FAVORITES
+             ================================================ -->
+        <section class="screen" id="screen-favorites" data-screen="favorites" aria-label="Favorites">
+          <div class="fav-hero card">
+            <div class="fav-hero-icon" data-icon="heart"></div>
+            <div class="fav-hero-text">
+              <h1 class="page-title">Favorites <span class="count-pill count-pill-rose" id="fav-count-pill">0</span>
+              </h1>
+              <p class="page-subtitle">Your hand-picked best videos saved for instant replay</p>
+            </div>
+            <div class="fav-hero-controls">
+              <div class="view-toggle" role="group" aria-label="Toggle favorites view">
+                <button type="button" class="view-btn active" id="fav-view-grid" data-view="grid"
+                  aria-label="Grid view">
+                  <span data-icon="layout-grid"></span>
+                </button>
+                <button type="button" class="view-btn" id="fav-view-list" data-view="list" aria-label="List view">
+                  <span data-icon="list"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="chip-strip" id="fav-platform-chips"></div>
+            <div class="input-compact-wrap">
+              <span class="compact-search-icon" data-icon="search"></span>
+              <input type="search" id="fav-search-input" class="compact-search-input" placeholder="Filter favorites..."
+                aria-label="Filter favorites" />
+            </div>
+          </div>
+
+          <div class="video-grid" id="favorites-container"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN F: VIDEO DETAILS
+             ================================================ -->
+        <section class="screen" id="screen-details" data-screen="details" aria-label="Video Details">
+          <div class="details-topbar">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-details-back">
+              <span data-icon="arrow-left"></span>
+              <span>Back</span>
+            </button>
+            <div class="details-topbar-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-details-edit">
+                <span data-icon="edit"></span>
+                <span>Edit</span>
+              </button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-details-delete">
+                <span data-icon="trash"></span>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="details-content"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN H: IMAGE VAULT
+             ================================================ -->
+        <section class="screen" id="screen-images" data-screen="images" aria-label="Saved Images">
+          <div class="page-header">
+            <div class="images-header-left">
+              <button type="button" class="icon-btn" data-nav="home" aria-label="Back to Home" title="Back">
+                <span data-icon="arrow-left"></span>
+              </button>
+              <div>
+                <h1 class="page-title">Images <span class="count-pill" id="images-count-pill">0</span></h1>
+                <p class="page-subtitle">Store screenshots, photos &amp; wallpapers locally in your vault</p>
+              </div>
+            </div>
+            <div class="header-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-vault-images">
+                <span data-icon="plus"></span>
+                <span>Add Images</span>
+              </button>
+              <input type="file" id="vault-images-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="sr-only" />
+            </div>
+          </div>
+
+          <div class="filter-toolbar images-toolbar">
+            <div class="input-compact-wrap images-search-wrap">
+              <span class="compact-search-icon" data-icon="search"></span>
+              <input type="search" id="images-search-input" class="compact-search-input" placeholder="Search saved images..." aria-label="Search saved images" />
+            </div>
+            <span class="images-storage-hint" id="images-storage-hint">0 images stored</span>
+          </div>
+
+          <div class="images-grid" id="images-grid"></div>
+        </section>
+
+        <!-- ================================================
+             SCREEN G: SETTINGS
+             ================================================ -->
+        <section class="screen" id="screen-settings" data-screen="settings" aria-label="Settings">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Customize appearance, categories, backups, and preferences</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Appearance -->
+            <section class="settings-card card">
+              <div class="settings-card-header">
+                <span class="settings-icon settings-icon-violet" data-icon="palette"></span>
+                <div>
+                  <h2 class="settings-title">Appearance</h2>
+                  <p class="settings-desc">Choose your preferred look and layout</p>
+                </div>
+              </div>
+
+              <div class="settings-item">
+                <div class="settings-item-info">
+                  <span class="settings-item-label">Color Theme</span>
+                  <span class="settings-item-sub">Switch between deep dark navy and crisp light mode</span>
+                </div>
+                <div class="segmented-control" role="group" aria-label="Select theme">
+                  <button type="button" class="segmented-btn active" id="theme-opt-dark" data-set-theme="dark">
+                    <span data-icon="moon"></span>
+                    <span>Dark</span>
+                  </button>
+                  <button type="button" class="segmented-btn" id="theme-opt-light" data-set-theme="light">
+                    <span data-icon="sun"></span>
+                    <span>Light</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-item">
+                <div class="settings-item-info">
+                  <span class="settings-item-label">Default Library View</span>
+                  <span class="settings-item-sub">Preferred card layout when browsing saved videos</span>
+                </div>
+                <div class="segmented-control" role="group" aria-label="Default library view">
+                  <button type="button" class="segmented-btn active" id="view-opt-grid" data-set-default-view="grid">
+                    <span data-icon="layout-grid"></span>
+                    <span>Grid</span>
+                  </button>
+                  <button type="button" class="segmented-btn" id="view-opt-list" data-set-default-view="list">
+                    <span data-icon="list"></span>
+                    <span>List</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="settings-item">
+                <div class="settings-item-info">
+                  <span class="settings-item-label">Background Wallpaper</span>
+                  <span class="settings-item-sub" id="settings-bg-sub">Glass backdrop active (or upload your own image)</span>
+                </div>
+                <div class="settings-bg-actions">
+                  <button type="button" class="btn btn-glass btn-sm" id="btn-upload-bg">
+                    <span data-icon="image"></span>
+                    <span id="btn-upload-bg-label">Upload</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-reset-bg">Reset</button>
+                  <input type="file" id="bg-file-input" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+                </div>
+              </div>
+            </section>
+
+            <!-- Categories Management -->
+            <section class="settings-card card">
+              <div class="settings-card-header">
+                <span class="settings-icon settings-icon-indigo" data-icon="folder"></span>
+                <div>
+                  <h2 class="settings-title">Categories</h2>
+                  <p class="settings-desc">Create, rename, or remove video categories</p>
+                </div>
+              </div>
+
+              <form class="add-cat-form" id="settings-add-cat-form">
+                <input type="text" id="settings-cat-input" class="form-input"
+                  placeholder="New category name (e.g. Cooking, Tech)" maxlength="32" required />
+                <button type="submit" class="btn btn-primary">
+                  <span data-icon="plus"></span>
+                  <span>Add</span>
+                </button>
+              </form>
+
+              <div class="settings-cat-list" id="settings-cat-list"></div>
+            </section>
+
+            <!-- Data & Backup -->
+            <section class="settings-card card">
+              <div class="settings-card-header">
+                <span class="settings-icon settings-icon-cyan" data-icon="database"></span>
+                <div>
+                  <h2 class="settings-title">Data &amp; Backup</h2>
+                  <p class="settings-desc">Export or restore your library as a JSON file</p>
+                </div>
+              </div>
+
+              <div class="storage-meter">
+                <div class="storage-meter-top">
+                  <span class="storage-meter-label">Local Storage Usage</span>
+                  <span class="storage-meter-value" id="settings-storage-usage">0 KB / ~5 MB</span>
+                </div>
+                <div class="storage-bar">
+                  <div class="storage-bar-fill" id="settings-storage-fill" style="width: 2%"></div>
+                </div>
+                <p class="storage-meter-meta" id="settings-storage-counts">0 videos &bull; 0 categories</p>
+              </div>
+
+              <div class="settings-actions-stack">
+                <button type="button" class="settings-action-row" id="btn-export-json">
+                  <span class="action-row-icon icon-bg-violet" data-icon="download"></span>
+                  <span class="action-row-text">
+                    <strong>Export Data as JSON</strong>
+                    <span>Download a complete backup of your videos &amp; categories</span>
+                  </span>
+                  <span class="action-row-arrow" data-icon="chevron-right"></span>
+                </button>
+
+                <button type="button" class="settings-action-row" id="btn-import-json">
+                  <span class="action-row-icon icon-bg-indigo" data-icon="upload"></span>
+                  <span class="action-row-text">
+                    <strong>Import JSON Backup</strong>
+                    <span>Restore or merge bookmarks from a previously saved file</span>
+                  </span>
+                  <span class="action-row-arrow" data-icon="chevron-right"></span>
+                </button>
+                <input type="file" id="import-file-input" accept="application/json,.json" class="sr-only" />
+              </div>
+            </section>
+
+            <!-- Danger Zone & About -->
+            <section class="settings-card card settings-card-danger">
+              <div class="settings-card-header">
+                <span class="settings-icon settings-icon-rose" data-icon="alert-triangle"></span>
+                <div>
+                  <h2 class="settings-title">Danger Zone</h2>
+                  <p class="settings-desc">Irreversible actions affecting your local vault</p>
+                </div>
+              </div>
+
+              <div class="settings-item danger-row">
+                <div class="settings-item-info">
+                  <span class="settings-item-label">Clear Entire Library</span>
+                  <span class="settings-item-sub">Permanently remove all saved videos from this browser</span>
+                </div>
+                <button type="button" class="btn btn-danger" id="btn-clear-library">
+                  <span data-icon="trash"></span>
+                  <span>Clear Library</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="settings-card card settings-about-card">
+              <div class="about-brand-row">
+                <img class="about-logo theme-logo" src="./assets/icons/White.png" alt="reely logo" width="48" height="48" />
+                <div>
+                  <h2 class="about-name" aria-label="reely">
+                    <svg class="reely-wordmark reely-wordmark-about" viewBox="0 0 390 188" fill="currentColor" aria-hidden="true">
+                      <path d="M10 58 H32 V72 C36 60 47 55 60 55 H68 V78 H60 C43 78 33 88 33 105 V144 H10 Z" />
+                      <path fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+                      <path transform="translate(96,0)" fill-rule="evenodd" d="M160 107 H95 C96 121 106 128 119 128 C129 128 136 124 140 116 L159 123 C152 138 137 146 118 146 C91 146 73 127 73 100 C73 73 91 54 117 54 C143 54 161 73 161 99 C161 102 160.7 104.5 160 107 Z M95 92 H139 C137 79 129 72 117 72 C105 72 97 79 95 92 Z" />
+                      <rect x="267" y="25" width="23" height="119" />
+                      <path d="M298 58 H323 L340 118 L357 58 H381 L350 156 C345 171 335 178 319 178 H310 V158 H317 C325 158 329 154 332 145 L298 58 Z" />
+                    </svg>
+                  </h2>
+                  <div class="about-badges">
+                    <span class="meta-pill">v1.0.0</span>
+                    <span class="meta-pill meta-pill-accent">PWA Ready</span>
+                    <span class="meta-pill">Offline-First</span>
+                  </div>
+                </div>
+              </div>
+              <p class="about-desc">
+                A lightweight, privacy-focused personal social media video bookmark manager built exclusively with
+                HTML5, CSS3, and Vanilla JavaScript.
+              </p>
+              <div class="about-highlights">
+                <div class="about-highlight">
+                  <span data-icon="shield"></span>
+                  <span>100% client-side storage in your browser</span>
+                </div>
+                <div class="about-highlight">
+                  <span data-icon="link"></span>
+                  <span>Saves original URLs &amp; notes — never downloads or rehosts videos</span>
+                </div>
+                <div class="about-highlight">
+                  <span data-icon="smartphone"></span>
+                  <span>Mobile-first responsive design with installable manifest &amp; service worker</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Glass Pill Dock -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-nav-item active" type="button" data-nav="home" aria-label="Home">
+      <span class="bottom-nav-icon" data-icon="home"></span>
+      <span class="bottom-nav-label">Home</span>
+    </button>
+    <button class="bottom-nav-item" type="button" data-nav="library" aria-label="Library">
+      <span class="bottom-nav-icon" data-icon="layout-grid"></span>
+      <span class="bottom-nav-label">Library</span>
+    </button>
+    <button class="bottom-nav-fab" type="button" data-nav="add" aria-label="Add new video">
+      <span class="fab-circle" data-icon="plus"></span>
+      <span class="bottom-nav-label">Add</span>
+    </button>
+    <button class="bottom-nav-item" type="button" data-nav="favorites" aria-label="Favorites">
+      <span class="bottom-nav-icon" data-icon="heart"></span>
+      <span class="bottom-nav-label">Favorites</span>
+    </button>
+    <button class="bottom-nav-item" type="button" data-nav="settings" aria-label="Settings">
+      <span class="bottom-nav-icon" data-icon="settings"></span>
+      <span class="bottom-nav-label">Settings</span>
+    </button>
+  </nav>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true"
+    aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon-wrap" id="confirm-modal-icon-wrap">
+        <span data-icon="alert-triangle" id="confirm-modal-icon"></span>
+      </div>
+      <h3 class="modal-title" id="confirm-modal-title">Confirm Action</h3>
+      <p class="modal-message" id="confirm-modal-message">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-modal-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Strategy Modal -->
+  <div class="modal-backdrop hidden" id="import-modal" role="dialog" aria-modal="true"
+    aria-labelledby="import-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon-wrap modal-icon-violet">
+        <span data-icon="upload"></span>
+      </div>
+      <h3 class="modal-title" id="import-modal-title">Restore Backup</h3>
+      <p class="modal-message" id="import-modal-message">Found 0 videos in this backup file. How would you like to
+        import them?</p>
+      <div class="modal-stack-actions">
+        <button type="button" class="btn btn-primary" id="btn-import-merge">
+          <span data-icon="plus"></span>
+          <span>Merge with Existing Library</span>
+        </button>
+        <button type="button" class="btn btn-danger-ghost" id="btn-import-replace">
+          <span data-icon="refresh-cw"></span>
+          <span>Replace Entire Library</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btn-import-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename Category Modal -->
+  <div class="modal-backdrop hidden" id="rename-cat-modal" role="dialog" aria-modal="true"
+    aria-labelledby="rename-cat-title">
+    <form class="modal-card" id="rename-cat-form">
+      <div class="modal-icon-wrap modal-icon-violet">
+        <span data-icon="edit"></span>
+      </div>
+      <h3 class="modal-title" id="rename-cat-title">Rename Category</h3>
+      <div class="form-group" style="width:100%; text-align:left; margin-top:4px;">
+        <label for="rename-cat-input" class="form-label">New name</label>
+        <input type="text" id="rename-cat-input" class="form-input" maxlength="32" required />
+        <p class="form-error" id="rename-cat-error" role="alert"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="rename-cat-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Name</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="image-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-card">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <h3 class="lightbox-title" id="lightbox-title">Image Preview</h3>
+          <span class="lightbox-sub" id="lightbox-sub">—</span>
+        </div>
+        <button type="button" class="icon-btn" id="btn-lightbox-close" aria-label="Close preview" title="Close">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="Saved image preview" />
+      </div>
+      <div class="lightbox-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-lightbox-set-bg">
+          <span data-icon="image"></span>
+          <span>Set as Background</span>
+        </button>
+        <button type="button" class="btn btn-glass btn-sm" id="btn-lightbox-download">
+          <span data-icon="download"></span>
+          <span>Download</span>
+        </button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-lightbox-delete">
+          <span data-icon="trash"></span>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (classic defer for zero-build & file:// compatibility) -->
+  <script src="./js/storage.js?v=30" defer></script>
+  <script src="./js/ui.js?v=30" defer></script>
+  <script src="./js/app.js?v=30" defer></script>
+</body>
+
+</html>
