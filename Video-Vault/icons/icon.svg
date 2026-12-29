@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="vv-bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="55%" stop-color="#070709"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="vv-accent" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <radialGradient id="vv-glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#vv-bg)"/>
+  <circle cx="256" cy="236" r="180" fill="url(#vv-glow)"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" stroke="url(#vv-accent)" stroke-opacity="0.22" stroke-width="4"/>
+  <!-- Outer bookmark vault shield -->
+  <path d="M138 118C138 99.2223 153.222 84 172 84H340C358.778 84 374 99.2223 374 118V402.5C374 416.84 358.093 425.435 346.077 417.593L265.923 365.286C259.893 361.351 252.107 361.351 246.077 365.286L165.923 417.593C153.907 425.435 138 416.84 138 402.5V118Z" fill="url(#vv-accent)" fill-opacity="0.16" stroke="url(#vv-accent)" stroke-width="20" stroke-linejoin="round"/>
+  <!-- Play triangle -->
+  <path d="M222 178.5C222 169.394 232.021 163.849 239.736 168.685L320.236 219.185C327.479 223.729 327.479 234.271 320.236 238.815L239.736 289.315C232.021 294.151 222 288.606 222 279.5V178.5Z" fill="url(#vv-accent)"/>
+</svg>

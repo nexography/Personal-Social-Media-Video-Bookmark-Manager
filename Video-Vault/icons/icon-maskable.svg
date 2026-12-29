@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="vv-bg-m" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="vv-accent-m" x1="120" y1="120" x2="392" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#vv-bg-m)"/>
+  <circle cx="256" cy="256" r="170" fill="#ffffff" fill-opacity="0.08"/>
+  <path d="M168 134C168 119.641 179.641 108 194 108H318C332.359 108 344 119.641 344 134V378.4C344 391.2 329.8 398.9 319.1 391.9L264.9 356.5C259.5 353 252.5 353 247.1 356.5L192.9 391.9C182.2 398.9 168 391.2 168 378.4V134Z" fill="url(#vv-accent-m)" fill-opacity="0.18" stroke="url(#vv-accent-m)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M230 191C230 183.1 238.7 178.3 245.4 182.5L310.6 223.5C316.9 227.4 316.9 236.6 310.6 240.5L245.4 281.5C238.7 285.7 230 280.9 230 273V191Z" fill="url(#vv-accent-m)"/>
+</svg>
